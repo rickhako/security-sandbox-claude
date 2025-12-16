@@ -1,0 +1,48 @@
+{
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": true,
+    "excludedCommands": ["ll", "ls", "cat", "apachectl", "systemctl"],
+    "allowUnsandboxedCommands": true
+  },
+  "permissions": {
+    "additionalDirectories": [
+      "/etc/apache2/conf-proxy/",
+      "/etc/apache2/sites-available/"
+    ],
+
+    "allow": [
+      "Edit(/etc/apache2/conf-proxy/anotoki.conf)",
+      "Edit(/etc/apache2/sites-available/000-default.conf)",
+      "Edit(/etc/apache2/sites-available/000-default-le-ssl.conf)"
+    ],
+
+    "ask": [
+      "Bash(rm:*)",
+      "Read(.env.production)",
+      "Read(**/.env.production)",
+      "Read(.env.local.production)",
+      "Read(**/.env.local.production)",
+      "Edit(.env.production)",
+      "Edit(**/.env.production)",
+      "Edit(.env.local.production)",
+      "Edit(**/.env.local.production)"
+    ],
+
+    "deny": [
+      "Edit(/etc/apache2/conf-proxy/**)",
+      "Edit(/etc/apache2/sites-available/**)",
+      "Read(.env)",
+      "Read(.env.local)",
+      "Read(.env.development)",
+      "Read(.env.test)",
+      "Read(**/.env)",
+      "Read(**/.env.local)",
+      "Read(**/.env.development)",
+      "Read(**/.env.test)",
+      "Read(~/.ssh/**)",
+      "WebFetch(domain:localhost)",
+      "WebFetch(domain:127.0.0.1)"
+    ]
+  }
+}
